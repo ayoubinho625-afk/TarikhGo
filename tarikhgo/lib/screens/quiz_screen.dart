@@ -106,7 +106,6 @@ class _QuizScreenState extends State<QuizScreen> {
   Future<void> _generateNewQuiz() async {
     if (_isGenerating) return;
 
-    // Remember the current set so the next quiz prioritizes fresh questions.
     for (final q in _questions) {
       _seenQuestionTexts.add(q.question);
     }
@@ -168,14 +167,18 @@ class _QuizScreenState extends State<QuizScreen> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppPalette.of(context).surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetContext) {
         return StatefulBuilder(
           builder: (sheetContext, setSheetState) {
+            final sheetPalette = AppPalette.of(sheetContext);
+            final themeController = ThemeScope.maybeOf(sheetContext);
+            final isDark = themeController?.isDark ?? sheetPalette.isDark;
             final bottomInset = MediaQuery.of(sheetContext).viewInsets.bottom;
+
             return Padding(
               padding: EdgeInsets.fromLTRB(20, 18, 20, 20 + bottomInset),
               child: Column(
@@ -184,14 +187,14 @@ class _QuizScreenState extends State<QuizScreen> {
                 children: [
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.auto_awesome_rounded,
-                        color: AppColors.goldDark,
+                        color: sheetPalette.goldAccent,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'إعدادات أسئلة الذكاء الاصطناعي',
+                          'إعدادات الاختبار والمظهر',
                           style: Theme.of(sheetContext).textTheme.titleLarge,
                         ),
                       ),
@@ -202,7 +205,44 @@ class _QuizScreenState extends State<QuizScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
+                  // Appearance switcher inside settings sheet
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: sheetPalette.background,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: sheetPalette.border),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _ModeChoiceButton(
+                            label: 'الوضع الفاتح',
+                            icon: Icons.light_mode_rounded,
+                            selected: !isDark,
+                            onTap: () {
+                              themeController?.setMode(ThemeMode.light);
+                              setSheetState(() {});
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: _ModeChoiceButton(
+                            label: 'الوضع الداكن',
+                            icon: Icons.dark_mode_rounded,
+                            selected: isDark,
+                            onTap: () {
+                              themeController?.setMode(ThemeMode.dark);
+                              setSheetState(() {});
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
                   Text(
                     'بدون مفتاح API، يولد التطبيق أسئلة متجددة ذكيا من الدرس دون إنترنت (المصطلحات، التواريخ، والاختبارات). وعند إضافة مفتاح Gemini API، يتم توليد أسئلة جديدة كليا عبر الإنترنت.',
                     style: Theme.of(sheetContext).textTheme.bodyMedium,
@@ -215,12 +255,13 @@ class _QuizScreenState extends State<QuizScreen> {
                     decoration: InputDecoration(
                       labelText: 'Gemini API Key (اختياري)',
                       hintText: 'AIza...',
-                      prefixIcon: const Icon(
+                      prefixIcon: Icon(
                         Icons.key_rounded,
-                        color: AppColors.goldDark,
+                        color: sheetPalette.goldAccent,
                       ),
                       suffixIcon: IconButton(
-                        onPressed: () => setSheetState(() => obscure = !obscure),
+                        onPressed: () =>
+                            setSheetState(() => obscure = !obscure),
                         icon: Icon(
                           obscure
                               ? Icons.visibility_rounded
@@ -269,7 +310,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         );
                       },
                       style: TextButton.styleFrom(
-                        foregroundColor: AppColors.crimsonDark,
+                        foregroundColor: sheetPalette.crimsonAccent,
                       ),
                       icon: const Icon(Icons.delete_outline_rounded),
                       label: const Text('حذف المفتاح'),
@@ -306,26 +347,27 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text('اختبار • ${widget.lesson.level}'),
         actions: [
           IconButton(
             key: const Key('quiz_ai_settings_button'),
-            tooltip: 'إعدادات Gemini AI',
+            tooltip: 'إعدادات Gemini AI والمظهر',
             onPressed: _isGenerating ? null : _openAiSettingsSheet,
             icon: Icon(
               _hasApiKey ? Icons.vpn_key_rounded : Icons.tune_rounded,
-              color: _hasApiKey ? AppColors.goldDark : AppColors.textSecondary,
+              color: _hasApiKey ? palette.goldAccent : palette.textSecondary,
             ),
           ),
           IconButton(
             key: const Key('quiz_generate_ai_button'),
             tooltip: 'توليد أسئلة جديدة',
             onPressed: _isGenerating ? null : _generateNewQuiz,
-            icon: const Icon(
+            icon: Icon(
               Icons.auto_awesome_rounded,
-              color: AppColors.goldDark,
+              color: palette.goldAccent,
             ),
           ),
         ],
@@ -362,6 +404,7 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   Widget _buildGeneratingView(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(28),
@@ -371,12 +414,12 @@ class _QuizScreenState extends State<QuizScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(
+                SizedBox(
                   width: 44,
                   height: 44,
                   child: CircularProgressIndicator(
                     strokeWidth: 3.2,
-                    color: AppColors.goldDark,
+                    color: palette.goldAccent,
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -402,24 +445,25 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   Widget _buildSourceBadge(BuildContext context) {
+    final palette = AppPalette.of(context);
     final (label, icon, color, bg) = switch (_quizSource) {
       QuizSource.geminiAi => (
           'أسئلة Gemini AI',
           Icons.auto_awesome_rounded,
-          AppColors.crimsonDark,
-          AppColors.crimsonMuted,
+          palette.crimsonAccent,
+          palette.crimsonMuted,
         ),
       QuizSource.smartLocal => (
           'أسئلة ذكية متجددة (محلي)',
           Icons.autorenew_rounded,
-          AppColors.goldDark,
-          AppColors.goldMuted,
+          palette.goldAccent,
+          palette.goldMuted,
         ),
       QuizSource.lessonBank => (
           'أسئلة الدرس الأساسية',
           Icons.menu_book_rounded,
-          AppColors.textSecondary,
-          AppColors.surface,
+          palette.textSecondary,
+          palette.surface,
         ),
     };
 
@@ -430,7 +474,7 @@ class _QuizScreenState extends State<QuizScreen> {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: _quizSource == QuizSource.lessonBank
-              ? AppColors.border
+              ? palette.border
               : color.withValues(alpha: 0.65),
         ),
       ),
@@ -453,6 +497,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Widget _buildQuestionView(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final palette = AppPalette.of(context);
     final question = _currentQuestion;
     final progressValue = (_currentIndex + 1) / _questions.length;
     final isCorrectSelection =
@@ -483,16 +528,16 @@ class _QuizScreenState extends State<QuizScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.auto_awesome_rounded,
                             size: 14,
-                            color: AppColors.goldDark,
+                            color: palette.goldAccent,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             'تغيير الأسئلة',
                             style: textTheme.labelSmall?.copyWith(
-                              color: AppColors.goldDark,
+                              color: palette.goldAccent,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -508,7 +553,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   Text(
                     'السؤال ${_currentIndex + 1} من ${_questions.length}',
                     style: textTheme.titleSmall?.copyWith(
-                      color: AppColors.goldDark,
+                      color: palette.goldAccent,
                     ),
                   ),
                   const Spacer(),
@@ -518,14 +563,14 @@ class _QuizScreenState extends State<QuizScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: palette.surface,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: palette.border),
                     ),
                     child: Text(
                       'النقاط: $_score',
                       style: textTheme.labelMedium?.copyWith(
-                        color: AppColors.goldDark,
+                        color: palette.goldAccent,
                       ),
                     ),
                   ),
@@ -549,7 +594,7 @@ class _QuizScreenState extends State<QuizScreen> {
               Text(
                 widget.lesson.title,
                 style: textTheme.bodySmall?.copyWith(
-                  color: AppColors.textMuted,
+                  color: palette.textMuted,
                 ),
               ),
               const SizedBox(height: 8),
@@ -581,13 +626,13 @@ class _QuizScreenState extends State<QuizScreen> {
                 const SizedBox(height: 16),
                 Card(
                   color: isCorrectSelection
-                      ? AppColors.successMuted
-                      : AppColors.crimsonMuted,
+                      ? palette.successMuted
+                      : palette.crimsonMuted,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                     side: BorderSide(
                       color: isCorrectSelection
-                          ? AppColors.success
+                          ? palette.success
                           : AppColors.crimson,
                     ),
                   ),
@@ -603,8 +648,8 @@ class _QuizScreenState extends State<QuizScreen> {
                                   ? Icons.check_circle_rounded
                                   : Icons.cancel_rounded,
                               color: isCorrectSelection
-                                  ? AppColors.success
-                                  : AppColors.crimsonDark,
+                                  ? palette.success
+                                  : palette.crimsonAccent,
                               size: 20,
                             ),
                             const SizedBox(width: 8),
@@ -614,8 +659,8 @@ class _QuizScreenState extends State<QuizScreen> {
                                   : 'إجابة غير صحيحة',
                               style: textTheme.titleSmall?.copyWith(
                                 color: isCorrectSelection
-                                    ? AppColors.success
-                                    : AppColors.crimsonDark,
+                                    ? palette.success
+                                    : palette.crimsonAccent,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -626,7 +671,7 @@ class _QuizScreenState extends State<QuizScreen> {
                           Text(
                             question.explanation,
                             style: textTheme.bodyMedium?.copyWith(
-                              color: AppColors.textPrimary,
+                              color: palette.textPrimary,
                             ),
                           ),
                         ],
@@ -640,9 +685,9 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
-            border: Border(top: BorderSide(color: AppColors.border)),
+          decoration: BoxDecoration(
+            color: palette.surface,
+            border: Border(top: BorderSide(color: palette.border)),
           ),
           child: SafeArea(
             top: false,
@@ -669,11 +714,12 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Widget _buildResultsView(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final palette = AppPalette.of(context);
     final total = _questions.length;
     final percent = total <= 0 ? 0 : ((_score / total) * 100).round();
     final isPassed = percent >= 60;
-    final accentColor = isPassed ? AppColors.goldDark : AppColors.crimsonDark;
-    final accentMuted = isPassed ? AppColors.goldMuted : AppColors.crimsonMuted;
+    final accentColor = isPassed ? palette.goldAccent : palette.crimsonAccent;
+    final accentMuted = isPassed ? palette.goldMuted : palette.crimsonMuted;
 
     final feedbackTitle = percent == 100
         ? 'أداء ممتاز!'
@@ -736,9 +782,9 @@ class _QuizScreenState extends State<QuizScreen> {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.background,
+                    color: palette.background,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: palette.border),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -751,24 +797,24 @@ class _QuizScreenState extends State<QuizScreen> {
                       Container(
                         width: 1,
                         height: 34,
-                        color: AppColors.border,
+                        color: palette.border,
                       ),
                       _ResultStat(
                         label: 'أفضل نتيجة',
                         value: _savedResult == null
                             ? '$_score / $total'
                             : '${_savedResult!.bestScore} / ${_savedResult!.totalQuestions}',
-                        color: AppColors.goldDark,
+                        color: palette.goldAccent,
                       ),
                       Container(
                         width: 1,
                         height: 34,
-                        color: AppColors.border,
+                        color: palette.border,
                       ),
                       _ResultStat(
                         label: 'المحاولات',
                         value: '${_savedResult?.attempts ?? 1}',
-                        color: AppColors.textPrimary,
+                        color: palette.textPrimary,
                       ),
                     ],
                   ),
@@ -777,17 +823,17 @@ class _QuizScreenState extends State<QuizScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.save_rounded,
                       size: 16,
-                      color: AppColors.success,
+                      color: palette.success,
                     ),
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
                         'تم حفظ النتيجة محليا على جهازك',
                         style: textTheme.bodySmall?.copyWith(
-                          color: AppColors.success,
+                          color: palette.success,
                           fontWeight: FontWeight.w600,
                         ),
                         textAlign: TextAlign.center,
@@ -804,8 +850,8 @@ class _QuizScreenState extends State<QuizScreen> {
           OutlinedButton.icon(
             onPressed: _markLessonCompleted,
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.success,
-              side: const BorderSide(color: AppColors.success),
+              foregroundColor: palette.success,
+              side: BorderSide(color: palette.success),
               minimumSize: const Size(double.infinity, 48),
             ),
             icon: const Icon(Icons.check_circle_outline_rounded),
@@ -839,6 +885,56 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 }
 
+class _ModeChoiceButton extends StatelessWidget {
+  const _ModeChoiceButton({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Material(
+      color: selected ? AppColors.gold : Colors.transparent,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 16,
+                color: selected ? AppColors.obsidian : palette.textSecondary,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? AppColors.obsidian : palette.textSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _OptionTile extends StatelessWidget {
   const _OptionTile({
     required this.index,
@@ -860,32 +956,33 @@ class _OptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color borderColor = AppColors.border;
-    Color backgroundColor = AppColors.surface;
-    Color badgeColor = AppColors.surfaceElevated;
-    Color badgeTextColor = AppColors.goldDark;
+    final palette = AppPalette.of(context);
+    Color borderColor = palette.border;
+    Color backgroundColor = palette.surface;
+    Color badgeColor = palette.surfaceElevated;
+    Color badgeTextColor = palette.goldAccent;
     IconData? trailingIcon;
     Color? trailingColor;
 
     if (hasAnswered) {
       if (isCorrectOption) {
-        borderColor = AppColors.success;
-        backgroundColor = AppColors.successMuted;
-        badgeColor = AppColors.success;
+        borderColor = palette.success;
+        backgroundColor = palette.successMuted;
+        badgeColor = palette.success;
         badgeTextColor = Colors.white;
         trailingIcon = Icons.check_circle_rounded;
-        trailingColor = AppColors.success;
+        trailingColor = palette.success;
       } else if (isSelected) {
         borderColor = AppColors.crimson;
-        backgroundColor = AppColors.crimsonMuted;
+        backgroundColor = palette.crimsonMuted;
         badgeColor = AppColors.crimson;
         badgeTextColor = Colors.white;
         trailingIcon = Icons.cancel_rounded;
-        trailingColor = AppColors.crimsonDark;
+        trailingColor = palette.crimsonAccent;
       }
     } else if (isSelected) {
       borderColor = AppColors.gold;
-      backgroundColor = AppColors.goldMuted;
+      backgroundColor = palette.goldMuted;
     }
 
     final letter = index < _letters.length ? _letters[index] : '${index + 1}';

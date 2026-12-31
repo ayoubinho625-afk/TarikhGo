@@ -303,11 +303,30 @@ void main() {
 
       final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
       expect(materialApp.theme?.brightness, Brightness.light);
+      expect(materialApp.darkTheme?.brightness, Brightness.dark);
+      expect(materialApp.themeMode, ThemeMode.light);
       expect(materialApp.theme?.textTheme.bodyLarge?.fontFamily, AppTheme.fontFamily);
       expect(materialApp.theme?.scaffoldBackgroundColor, AppColors.background);
       expect(materialApp.theme?.colorScheme.primary, AppColors.gold);
       expect(materialApp.theme?.colorScheme.secondary, AppColors.crimson);
       expect(materialApp.theme?.colorScheme.surface, AppColors.surface);
+
+      // Toggle Dark Mode and verify persistence + instant UI theme update.
+      expect(find.byKey(const Key('theme_toggle_button')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('theme_toggle_button')));
+      await tester.pumpAndSettle();
+      final darkApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(darkApp.themeMode, ThemeMode.dark);
+      expect(progress.isDarkMode(), isTrue);
+      expect(find.text('فاتح'), findsOneWidget);
+
+      // Toggle back to White Mode.
+      await tester.tap(find.byKey(const Key('theme_toggle_button')));
+      await tester.pumpAndSettle();
+      final lightAgain = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(lightAgain.themeMode, ThemeMode.light);
+      expect(progress.isDarkMode(), isFalse);
+      expect(find.text('داكن'), findsOneWidget);
 
       expect(
         Directionality.of(tester.element(find.text('تاريخ غو'))),

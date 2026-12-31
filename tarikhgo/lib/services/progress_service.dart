@@ -63,12 +63,21 @@ class ProgressService {
   static const String completedLessonsKey = 'tarikhgo_completed_lessons';
   static const String quizResultsKey = 'tarikhgo_quiz_results';
   static const String selectedLevelKey = 'tarikhgo_selected_level';
+  static const String darkModeKey = 'tarikhgo_dark_mode';
 
   final SharedPreferences _prefs;
 
   static Future<ProgressService> create() async {
     final prefs = await SharedPreferences.getInstance();
     return ProgressService(prefs);
+  }
+
+  bool isDarkMode() {
+    return _prefs.getBool(darkModeKey) ?? false;
+  }
+
+  Future<void> setDarkMode(bool enabled) async {
+    await _prefs.setBool(darkModeKey, enabled);
   }
 
   String getSelectedLevel() {

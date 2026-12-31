@@ -76,14 +76,27 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
     final textTheme = Theme.of(context).textTheme;
-    final accentColor = lesson.is1Bac ? AppColors.goldDark : AppColors.crimsonDark;
+    final palette = AppPalette.of(context);
+    final themeController = ThemeScope.maybeOf(context);
+    final accentColor =
+        lesson.is1Bac ? palette.goldAccent : palette.crimsonAccent;
     final accentMuted =
-        lesson.is1Bac ? AppColors.goldMuted : AppColors.crimsonMuted;
+        lesson.is1Bac ? palette.goldMuted : palette.crimsonMuted;
 
     return Scaffold(
       appBar: AppBar(
         title: Text('درس ${lesson.order} • ${lesson.level}'),
         actions: [
+          IconButton(
+            tooltip: palette.isDark ? 'الوضع الفاتح' : 'الوضع الداكن',
+            onPressed: () => themeController?.toggle(),
+            icon: Icon(
+              palette.isDark
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
+              color: palette.goldAccent,
+            ),
+          ),
           IconButton(
             tooltip: _isCompleted ? 'إلغاء الإكمال' : 'تحديد كمكتمل',
             onPressed: _toggleCompleted,
@@ -91,7 +104,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
               _isCompleted
                   ? Icons.check_circle_rounded
                   : Icons.check_circle_outline_rounded,
-              color: _isCompleted ? AppColors.success : AppColors.goldDark,
+              color: _isCompleted ? palette.success : palette.goldAccent,
             ),
           ),
         ],
@@ -121,7 +134,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                                   lesson.coverImage,
                                   fit: BoxFit.cover,
                                   errorBuilder: (_, _, _) => Container(
-                                    color: AppColors.background,
+                                    color: palette.background,
                                     child: Icon(
                                       Icons.menu_book_rounded,
                                       size: 36,
@@ -151,7 +164,8 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                                       color: accentMuted,
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                        color: accentColor.withValues(alpha: 0.7),
+                                        color:
+                                            accentColor.withValues(alpha: 0.7),
                                       ),
                                     ),
                                     child: Text(
@@ -168,15 +182,15 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                                         vertical: 4,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.successMuted,
+                                        color: palette.successMuted,
                                         borderRadius: BorderRadius.circular(8),
                                         border:
-                                            Border.all(color: AppColors.success),
+                                            Border.all(color: palette.success),
                                       ),
                                       child: Text(
                                         'مكتمل',
                                         style: textTheme.labelSmall?.copyWith(
-                                          color: AppColors.success,
+                                          color: palette.success,
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
@@ -194,7 +208,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                               Text(
                                 'الدورة ${lesson.semester} • ${lesson.durationMinutes} دقيقة',
                                 style: textTheme.bodySmall?.copyWith(
-                                  color: AppColors.textSecondary,
+                                  color: palette.textSecondary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -207,7 +221,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                     Text(
                       '${lesson.unit}${lesson.period.isNotEmpty ? ' • ${lesson.period}' : ''}',
                       style: textTheme.bodySmall?.copyWith(
-                        color: AppColors.goldDark,
+                        color: palette.goldAccent,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -216,7 +230,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                       Text(
                         lesson.overview,
                         style: textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textPrimary.withValues(alpha: 0.9),
+                          color: palette.textPrimary.withValues(alpha: 0.9),
                         ),
                       ),
                     ],
@@ -228,8 +242,8 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
               const SizedBox(height: 14),
               Card(
                 color: _quizResult!.isPassed
-                    ? AppColors.goldMuted
-                    : AppColors.crimsonMuted,
+                    ? palette.goldMuted
+                    : palette.crimsonMuted,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                   side: BorderSide(
@@ -245,8 +259,8 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                       Icon(
                         Icons.emoji_events_rounded,
                         color: _quizResult!.isPassed
-                            ? AppColors.goldDark
-                            : AppColors.crimsonDark,
+                            ? palette.goldAccent
+                            : palette.crimsonAccent,
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -256,14 +270,14 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                             Text(
                               'أفضل نتيجة في الاختبار: ${_quizResult!.bestScore}/${_quizResult!.totalQuestions} (${_quizResult!.bestPercent}%)',
                               style: textTheme.titleSmall?.copyWith(
-                                color: AppColors.textPrimary,
+                                color: palette.textPrimary,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                             Text(
                               'عدد المحاولات: ${_quizResult!.attempts} • آخر نتيجة: ${_quizResult!.lastScore}/${_quizResult!.totalQuestions}',
                               style: textTheme.bodySmall?.copyWith(
-                                color: AppColors.textSecondary,
+                                color: palette.textSecondary,
                               ),
                             ),
                           ],
@@ -275,10 +289,10 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
               ),
             ],
             const SizedBox(height: 20),
-            const _SectionHeader(
+            _SectionHeader(
               icon: Icons.auto_stories_rounded,
               title: 'ملخص الدرس',
-              color: AppColors.goldDark,
+              color: palette.goldAccent,
             ),
             const SizedBox(height: 10),
             Card(
@@ -296,10 +310,10 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
             ),
             if (lesson.sections.isNotEmpty) ...[
               const SizedBox(height: 20),
-              const _SectionHeader(
+              _SectionHeader(
                 icon: Icons.subject_rounded,
                 title: 'محاور الدرس',
-                color: AppColors.goldDark,
+                color: palette.goldAccent,
               ),
               const SizedBox(height: 10),
               for (var i = 0; i < lesson.sections.length; i++) ...[
@@ -312,10 +326,10 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
             ],
             if (lesson.timeline.isNotEmpty) ...[
               const SizedBox(height: 20),
-              const _SectionHeader(
+              _SectionHeader(
                 icon: Icons.timeline_rounded,
                 title: 'أهم المحطات التاريخية',
-                color: AppColors.crimsonDark,
+                color: palette.crimsonAccent,
               ),
               const SizedBox(height: 10),
               Card(
@@ -337,7 +351,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
             _SectionHeader(
               icon: Icons.menu_book_rounded,
               title: 'المصطلحات والمفاهيم الأساسية (${lesson.keyTerms.length})',
-              color: AppColors.goldDark,
+              color: palette.goldAccent,
             ),
             const SizedBox(height: 10),
             for (var i = 0; i < lesson.keyTerms.length; i++) ...[
@@ -349,9 +363,9 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.border)),
+        decoration: BoxDecoration(
+          color: palette.surface,
+          border: Border(top: BorderSide(color: palette.border)),
         ),
         child: SafeArea(
           top: false,
@@ -362,9 +376,9 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                   onPressed: _toggleCompleted,
                   style: OutlinedButton.styleFrom(
                     foregroundColor:
-                        _isCompleted ? AppColors.success : AppColors.goldDark,
+                        _isCompleted ? palette.success : palette.goldAccent,
                     side: BorderSide(
-                      color: _isCompleted ? AppColors.success : AppColors.gold,
+                      color: _isCompleted ? palette.success : AppColors.gold,
                       width: 1.3,
                     ),
                     padding: const EdgeInsets.symmetric(
@@ -448,6 +462,7 @@ class _LessonSectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final palette = AppPalette.of(context);
 
     return Card(
       child: Padding(
@@ -458,7 +473,7 @@ class _LessonSectionCard extends StatelessWidget {
             Text(
               '$index. ${section.title}',
               style: textTheme.titleMedium?.copyWith(
-                color: AppColors.goldDark,
+                color: palette.goldAccent,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -467,12 +482,12 @@ class _LessonSectionCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(top: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
                     child: Icon(
                       Icons.circle,
                       size: 6,
-                      color: AppColors.goldDark,
+                      color: palette.goldAccent,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -480,7 +495,7 @@ class _LessonSectionCard extends StatelessWidget {
                     child: Text(
                       point,
                       style: textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textPrimary.withValues(alpha: 0.92),
+                        color: palette.textPrimary.withValues(alpha: 0.92),
                       ),
                     ),
                   ),
@@ -502,6 +517,7 @@ class _TimelineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -509,7 +525,7 @@ class _TimelineRow extends StatelessWidget {
           constraints: const BoxConstraints(minWidth: 82),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: AppColors.crimsonMuted,
+            color: palette.crimsonMuted,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: AppColors.crimson.withValues(alpha: 0.65),
@@ -518,7 +534,7 @@ class _TimelineRow extends StatelessWidget {
           child: Text(
             event.date,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: AppColors.crimsonDark,
+                  color: palette.crimsonAccent,
                 ),
             textAlign: TextAlign.center,
           ),
@@ -530,7 +546,7 @@ class _TimelineRow extends StatelessWidget {
             child: Text(
               event.event,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textPrimary,
+                    color: palette.textPrimary,
                   ),
             ),
           ),
@@ -547,6 +563,7 @@ class _KeyTermCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -556,7 +573,7 @@ class _KeyTermCard extends StatelessWidget {
             Text(
               term.term,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: AppColors.goldDark,
+                    color: palette.goldAccent,
                     fontWeight: FontWeight.w800,
                   ),
             ),
@@ -564,7 +581,7 @@ class _KeyTermCard extends StatelessWidget {
             Text(
               term.definition,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textPrimary.withValues(alpha: 0.9),
+                    color: palette.textPrimary.withValues(alpha: 0.9),
                   ),
             ),
           ],

@@ -153,6 +153,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final palette = AppPalette.of(context);
+    final themeController = ThemeScope.maybeOf(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -174,9 +176,9 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             }
           },
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_rounded,
-            color: AppColors.textPrimary,
+            color: palette.textPrimary,
           ),
         ),
         title: Row(
@@ -218,7 +220,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     'الإعداد للبكالوريا',
                     style: textTheme.bodySmall?.copyWith(
-                      color: AppColors.goldDark,
+                      color: palette.goldAccent,
                       height: 1.2,
                     ),
                     maxLines: 1,
@@ -231,22 +233,10 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsetsDirectional.only(end: 16),
-            child: Chip(
-              avatar: const Icon(
-                Icons.offline_pin_rounded,
-                size: 16,
-                color: AppColors.goldDark,
-              ),
-              label: const Text('محلي'),
-              labelStyle: textTheme.labelSmall?.copyWith(
-                color: AppColors.goldDark,
-                fontWeight: FontWeight.w700,
-              ),
-              visualDensity: VisualDensity.compact,
-              backgroundColor: AppColors.surface,
-              side: const BorderSide(color: AppColors.border),
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsetsDirectional.only(end: 12),
+            child: _ThemeTogglePill(
+              isDark: palette.isDark,
+              onTap: () => themeController?.toggle(),
             ),
           ),
         ],
@@ -258,6 +248,8 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildBody(BuildContext context) {
+    final palette = AppPalette.of(context);
+
     if (_isLoading) {
       return const Center(
         child: CircularProgressIndicator(),
@@ -274,9 +266,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.error_outline_rounded,
-                    color: AppColors.crimsonDark,
+                    color: palette.crimsonAccent,
                     size: 44,
                   ),
                   const SizedBox(height: 12),
@@ -319,17 +311,20 @@ class _HomeScreenState extends State<HomeScreen> {
       levelLessons.map((lesson) => lesson.id),
     );
     final attemptedCount = levelLessons
-        .where((lesson) => (progress.getQuizResult(lesson.id)?.attempts ?? 0) > 0)
+        .where(
+          (lesson) => (progress.getQuizResult(lesson.id)?.attempts ?? 0) > 0,
+        )
         .length;
 
-    final accentColor =
-        _selectedLevel == '1BAC' ? AppColors.goldDark : AppColors.crimsonDark;
+    final accentColor = _selectedLevel == '1BAC'
+        ? palette.goldAccent
+        : palette.crimsonAccent;
     final accentMuted =
-        _selectedLevel == '1BAC' ? AppColors.goldMuted : AppColors.crimsonMuted;
+        _selectedLevel == '1BAC' ? palette.goldMuted : palette.crimsonMuted;
 
     return RefreshIndicator(
       color: AppColors.gold,
-      backgroundColor: AppColors.surface,
+      backgroundColor: palette.surface,
       onRefresh: () => _loadData(forceRefresh: true),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
@@ -341,7 +336,8 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 16),
           _ProgressSummaryCard(
             level: _selectedLevel,
-            examType: track?.examType ?? (_selectedLevel == '1BAC' ? 'الجهوي' : 'الوطني'),
+            examType: track?.examType ??
+                (_selectedLevel == '1BAC' ? 'الجهوي' : 'الوطني'),
             description: track?.description ?? '',
             completedCount: completedCount,
             totalCount: totalCount,
@@ -361,7 +357,8 @@ class _HomeScreenState extends State<HomeScreen> {
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               hintText: 'ابحث في الدروس، المصطلحات أو الفترات...',
-              prefixIcon: const Icon(Icons.search_rounded, color: AppColors.goldDark),
+              prefixIcon:
+                  Icon(Icons.search_rounded, color: palette.goldAccent),
               suffixIcon: _searchQuery.isEmpty
                   ? null
                   : IconButton(
@@ -372,9 +369,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           _searchQuery = '';
                         });
                       },
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.close_rounded,
-                        color: AppColors.textSecondary,
+                        color: palette.textSecondary,
                       ),
                     ),
             ),
@@ -387,7 +384,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 _FilterChipItem(
                   label: 'الكل',
                   selected: _statusFilter == _LessonFilter.all,
-                  onTap: () => setState(() => _statusFilter = _LessonFilter.all),
+                  onTap: () =>
+                      setState(() => _statusFilter = _LessonFilter.all),
                 ),
                 const SizedBox(width: 8),
                 _FilterChipItem(
@@ -407,7 +405,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Container(
                   width: 1,
                   height: 24,
-                  color: AppColors.border,
+                  color: palette.border,
                 ),
                 const SizedBox(width: 12),
                 _FilterChipItem(
@@ -439,7 +437,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(
                 '${filteredLessons.length} من $totalCount',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: palette.textSecondary,
                       fontWeight: FontWeight.w600,
                     ),
               ),
@@ -452,9 +450,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.all(28),
                 child: Column(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.search_off_rounded,
-                      color: AppColors.textMuted,
+                      color: palette.textMuted,
                       size: 40,
                     ),
                     const SizedBox(height: 10),
@@ -521,6 +519,59 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+class _ThemeTogglePill extends StatelessWidget {
+  const _ThemeTogglePill({
+    required this.isDark,
+    required this.onTap,
+  });
+
+  final bool isDark;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Material(
+      color: palette.surface,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        key: const Key('theme_toggle_button'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: isDark
+                  ? AppColors.gold.withValues(alpha: 0.65)
+                  : palette.border,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                size: 16,
+                color: palette.goldAccent,
+              ),
+              const SizedBox(width: 5),
+              Text(
+                isDark ? 'فاتح' : 'داكن',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: palette.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _LevelSwitcher extends StatelessWidget {
   const _LevelSwitcher({
     required this.selectedLevel,
@@ -532,12 +583,13 @@ class _LevelSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: palette.border),
       ),
       child: Row(
         children: [
@@ -546,8 +598,8 @@ class _LevelSwitcher extends StatelessWidget {
               label: '1BAC • الجهوي',
               subtitle: 'الأولى بكالوريا',
               isSelected: selectedLevel == '1BAC',
-              activeColor: AppColors.goldDark,
-              activeBackground: AppColors.goldMuted,
+              activeColor: palette.goldAccent,
+              activeBackground: palette.goldMuted,
               onTap: () => onSelect('1BAC'),
             ),
           ),
@@ -557,8 +609,8 @@ class _LevelSwitcher extends StatelessWidget {
               label: '2BAC • الوطني',
               subtitle: 'الثانية بكالوريا',
               isSelected: selectedLevel == '2BAC',
-              activeColor: AppColors.crimsonDark,
-              activeBackground: AppColors.crimsonMuted,
+              activeColor: palette.crimsonAccent,
+              activeBackground: palette.crimsonMuted,
               onTap: () => onSelect('2BAC'),
             ),
           ),
@@ -587,6 +639,7 @@ class _LevelTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Material(
       color: isSelected ? activeBackground : Colors.transparent,
       borderRadius: BorderRadius.circular(12),
@@ -607,7 +660,7 @@ class _LevelTab extends StatelessWidget {
               Text(
                 label,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: isSelected ? activeColor : AppColors.textPrimary,
+                      color: isSelected ? activeColor : palette.textPrimary,
                       fontWeight: FontWeight.w800,
                       height: 1.2,
                     ),
@@ -619,8 +672,8 @@ class _LevelTab extends StatelessWidget {
                 subtitle,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: isSelected
-                          ? AppColors.textPrimary.withValues(alpha: 0.9)
-                          : AppColors.textMuted,
+                          ? palette.textPrimary.withValues(alpha: 0.9)
+                          : palette.textMuted,
                       height: 1.2,
                     ),
                 maxLines: 1,
@@ -660,6 +713,7 @@ class _ProgressSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final palette = AppPalette.of(context);
     final ratio = totalCount <= 0 ? 0.0 : completedCount / totalCount;
     final percent = (ratio * 100).round();
 
@@ -672,11 +726,13 @@ class _ProgressSummaryCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: accentMuted,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: accentColor.withValues(alpha: 0.7)),
+                    border:
+                        Border.all(color: accentColor.withValues(alpha: 0.7)),
                   ),
                   child: Text(
                     '$level • $examType',
@@ -710,7 +766,7 @@ class _ProgressSummaryCard extends StatelessWidget {
                 value: ratio,
                 minHeight: 8,
                 color: accentColor,
-                backgroundColor: AppColors.surfaceElevated,
+                backgroundColor: palette.surfaceElevated,
               ),
             ),
             const SizedBox(height: 14),
@@ -721,7 +777,7 @@ class _ProgressSummaryCard extends StatelessWidget {
                     icon: Icons.check_circle_outline_rounded,
                     label: 'الدروس المكتملة',
                     value: '$completedCount / $totalCount',
-                    color: AppColors.goldDark,
+                    color: palette.goldAccent,
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -730,7 +786,7 @@ class _ProgressSummaryCard extends StatelessWidget {
                     icon: Icons.quiz_outlined,
                     label: 'الاختبارات المنجزة',
                     value: '$attemptedCount / $totalCount',
-                    color: AppColors.crimsonDark,
+                    color: palette.crimsonAccent,
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -741,7 +797,7 @@ class _ProgressSummaryCard extends StatelessWidget {
                     value: averageBestPercent == null
                         ? '—'
                         : '$averageBestPercent%',
-                    color: AppColors.goldDark,
+                    color: palette.goldAccent,
                   ),
                 ),
               ],
@@ -768,12 +824,13 @@ class _SummaryStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: palette.background,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: palette.border),
       ),
       child: Column(
         children: [
@@ -782,7 +839,7 @@ class _SummaryStat extends StatelessWidget {
           Text(
             value,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: AppColors.textPrimary,
+                  color: palette.textPrimary,
                   fontWeight: FontWeight.w800,
                 ),
             maxLines: 1,
@@ -792,7 +849,7 @@ class _SummaryStat extends StatelessWidget {
           Text(
             label,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textMuted,
+                  color: palette.textMuted,
                   fontSize: 10.5,
                 ),
             maxLines: 1,
@@ -818,19 +875,20 @@ class _FilterChipItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return ChoiceChip(
       label: Text(label),
       selected: selected,
       onSelected: (_) => onTap(),
       showCheckmark: false,
-      selectedColor: AppColors.goldMuted,
-      backgroundColor: AppColors.surface,
+      selectedColor: palette.goldMuted,
+      backgroundColor: palette.surface,
       side: BorderSide(
-        color: selected ? AppColors.gold : AppColors.border,
+        color: selected ? AppColors.gold : palette.border,
       ),
       labelStyle: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        color: selected ? AppColors.goldDark : AppColors.textSecondary,
+        color: selected ? palette.goldAccent : palette.textSecondary,
         fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
         fontSize: 13,
       ),
@@ -854,7 +912,9 @@ class _BookLessonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final accentColor = lesson.is1Bac ? AppColors.goldDark : AppColors.crimsonDark;
+    final palette = AppPalette.of(context);
+    final accentColor =
+        lesson.is1Bac ? palette.goldAccent : palette.crimsonAccent;
     final hasQuizAttempt = quizResult != null && quizResult!.attempts > 0;
 
     return Card(
@@ -899,30 +959,31 @@ class _BookLessonCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surface.withValues(alpha: 0.92),
+                        color: palette.surface.withValues(alpha: 0.94),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
                           color: isCompleted
-                              ? AppColors.success
+                              ? palette.success
                               : accentColor.withValues(alpha: 0.6),
                         ),
                       ),
                       child: isCompleted
-                          ? const Row(
+                          ? Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
                                   Icons.check_circle_rounded,
                                   size: 13,
-                                  color: AppColors.success,
+                                  color: palette.success,
                                 ),
-                                SizedBox(width: 4),
+                                const SizedBox(width: 4),
                                 Text(
                                   'مكتمل',
                                   style: TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w700,
-                                    color: AppColors.success,
+                                    color: palette.success,
                                   ),
                                 ),
                               ],
@@ -930,6 +991,7 @@ class _BookLessonCard extends StatelessWidget {
                           : Text(
                               'درس ${lesson.order}',
                               style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                                 color: accentColor,
@@ -955,6 +1017,7 @@ class _BookLessonCard extends StatelessWidget {
                         child: Text(
                           '${quizResult!.bestScore}/${quizResult!.totalQuestions}',
                           style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
                             fontSize: 10.5,
                             fontWeight: FontWeight.w800,
                             color: quizResult!.isPassed
@@ -987,7 +1050,7 @@ class _BookLessonCard extends StatelessWidget {
                     Text(
                       lesson.title,
                       style: textTheme.titleSmall?.copyWith(
-                        color: AppColors.textPrimary,
+                        color: palette.textPrimary,
                         fontWeight: FontWeight.w700,
                         height: 1.35,
                         fontSize: 13.5,
@@ -1033,22 +1096,23 @@ class _MiniBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: palette.background,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: palette.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 12, color: AppColors.textSecondary),
+          Icon(icon, size: 12, color: palette.textSecondary),
           const SizedBox(width: 4),
           Text(
             label,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: palette.textSecondary,
                   fontWeight: FontWeight.w600,
                   fontSize: 11,
                 ),
