@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TarikhGo • العرض التفاعلي</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated colorful aurora blobs behind frosted glass -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+  </div>
+
+  <!-- Top minimal frosted progress header (visible across all slides) -->
+  <header class="top-bar glass-pill">
+    <div class="top-brand-group">
+      <div class="brand-chip">
+        <img src="assets/logo/app_logo.jpg" alt="TarikhGo" class="brand-logo" />
+        <span class="brand-text"><strong>TarikhGo</strong> <span class="brand-sub">• تاريخ غو</span></span>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <div class="partner-logos" aria-label="الشركاء الرسميون">
+        <img src="assets/logo/fondation_ibdaa.jpg" alt="مؤسسة إبداع - Fondation Ibdaa" class="partner-logo partner-ibdaa" />
+        <span class="partner-sep" aria-hidden="true"></span>
+        <img src="assets/logo/indh_alfida.jpg" alt="المبادرة الوطنية للتنمية البشرية - عمالة مقاطعة الفداء مرس السلطان" class="partner-logo partner-indh" />
+      </div>
+    </div>
+    <div class="top-progress-wrap">
+      <div class="top-progress-track">
+        <div class="top-progress-fill" id="topProgressFill"></div>
+      </div>
+      <span class="slide-counter" id="slideCounter">01 / 12</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="autoPlayBtn" title="تشغيل تلقائي" aria-label="تشغيل تلقائي">
+        <span id="autoPlayIcon">▶</span>
+      </button>
+      <button class="icon-btn" id="fullscreenBtn" title="ملء الشاشة (F)" aria-label="ملء الشاشة">⛶</button>
+    </div>
+  </header>
+
+  <!-- Deck viewport -->
+  <main class="deck" id="deck">
+    <!-- ==================== SLIDE 1: AUTHOR INTRO & APP OVERVIEW ==================== -->
+    <section class="slide active" data-slide="1">
+      <div class="bento slide0-grid">
+        <div class="glass-card author-copy anim" style="--d:0">
+          <div class="tag-row">
+            <span class="tag tag-cobalt">01 • من أنا</span>
+            <span class="tag tag-teal">19 سنة</span>
+            <span class="tag tag-lavender">مطور تطبيقات Flutter</span>
+          </div>
+          <h1 class="author-title">
+            مرحباً، أنا<br />
+            <span class="grad-text">أيوب جنجار</span>
+          </h1>
+          <div class="author-latin" dir="ltr">Ayoub Jenjar • 19 ans</div>
+          <p class="author-bio">
+            اسمي <strong>أيوب جنجار</strong>، عمري <strong>19 سنة</strong>، شغوف بالتكنولوجيا وتطوير تطبيقات الهواتف الذكية. أنشأت تطبيق <strong>TarikhGo</strong> لتقديم تجربة حديثة وسهلة تساعد تلاميذ <strong>الأولى والثانية بكالوريا</strong> بالمغرب على مراجعة مادة التاريخ بذكاء وبأسلوب تفاعلي.
+          </p>
+
+          <div class="overview-box">
+            <div class="ov-title">
+              <span class="dot-pill teal"></span>
+              <span>فكرة عامة عن التطبيق</span>
+            </div>
+            <div class="ov-grid">
+              <div class="ov-item">
+                <strong>دروس وملخصات</strong>
+                <small>الجهوي (1BAC) والوطني (2BAC) مع مصطلحات وخط زمني</small>
+              </div>
+              <div class="ov-item">
+                <strong>100% أوفلاين</strong>
+                <small>محتوى مخزن محلياً مع حفظ التقدم والنقط تلقائياً</small>
+              </div>
+              <div class="ov-item">
+                <strong>اختبارات بالـ AI</strong>
+                <small>أسئلة متجددة بـ Gemini AI ومحرك ذكي محلي</small>
+              </div>
+            </div>
+          </div>
+
+          <button class="cta-btn" id="introNextBtn">
+            <span>اكتشف تفاصيل التطبيق</span>
+            <span class="cta-arrow">←</span>
+          </button>
+        </div>
+
+        <div class="glass-card author-photo-card tilt-card anim" style="--d:1">
+          <div class="author-aura"></div>
+          <div class="avatar-showcase">
+            <div class="avatar-ring">
+              <div class="avatar-ring-spin"></div>
+              <div class="avatar-inner">
+                <img src="assets/author/ayoub.jpg" alt="أيوب جنجار - Ayoub Jenjar" class="avatar-photo" />
+              </div>
+              <span class="avatar-status" title="متاح"></span>
+            </div>
+            <div class="avatar-caption">
+              <strong>أيوب جنجار</strong>
+              <span>مطور تطبيق TarikhGo • 19 سنة</span>
+            </div>
+          </div>
+          <div class="floating-badge fb-author-top glass-pill">
+            <img src="assets/logo/app_logo.jpg" alt="TarikhGo" />
+            <span>TarikhGo Creator</span>
+          </div>
+          <div class="floating-badge fb-author-bottom glass-pill">
+            <span class="age-dot">19</span>
+            <span>المغرب 🇲🇦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: COVER HERO ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="bento slide1-grid">
+        <div class="glass-card hero-copy anim" style="--d:0">
+          <div class="tag-row">
+            <span class="tag tag-cobalt">1BAC • الجهوي</span>
+            <span class="tag tag-teal">2BAC • الوطني</span>
+            <span class="tag tag-lavender">Offline-First</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="grad-text">TarikhGo</span><br />
+            مراجعة التاريخ بذكاء وألوان
+          </h1>
+          <p class="hero-desc">
+            تطبيق Flutter أندرويد باللغة العربية (RTL) يجمع الدروس، الملخصات، المصطلحات، التواريخ، والاختبارات المتجددة بالذكاء الاصطناعي في تجربة سريعة تعمل <strong>دون إنترنت</strong>.
+          </p>
+          <div class="kpi-mini-row">
+            <div class="kpi-mini">
+              <strong data-count="8">0</strong>
+              <span>دروس كاملة</span>
+            </div>
+            <div class="kpi-mini">
+              <strong data-count="32">0</strong>
+              <span>مصطلح أساسي</span>
+            </div>
+            <div class="kpi-mini">
+              <strong data-count="24">0</strong>
+              <span>سؤال أساسي</span>
+            </div>
+            <div class="kpi-mini">
+              <strong data-count="100" data-suffix="%">0%</strong>
+              <span>أوفلاين</span>
+            </div>
+          </div>
+          <button class="cta-btn" id="startDeckBtn">
+            <span>ابدأ العرض التفاعلي</span>
+            <span class="cta-arrow">←</span>
+          </button>
+        </div>
+
+        <div class="glass-card hero-visual tilt-card anim" style="--d:1">
+          <div class="visual-glow"></div>
+          <img src="assets/hero.jpg" alt="TarikhGo 3D Glass Hero" class="hero-art float-slow" />
+          <div class="floating-badge fb-top glass-pill">
+            <img src="assets/icons/ai_quiz.jpg" alt="AI" />
+            <span>اختبارات AI متجددة</span>
+          </div>
+          <div class="floating-badge fb-bottom glass-pill">
+            <img src="assets/icons/offline.jpg" alt="Offline" />
+            <span>تخزين محلي سريع</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: PROBLEM VS SOLUTION ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head anim" style="--d:0">
+        <span class="kicker kicker-teal">03 • الفكرة والقيمة</span>
+        <h2>لماذا <span class="grad-text">TarikhGo</span>؟</h2>
+      </div>
+      <div class="bento slide2-grid">
+        <div class="glass-card col-card anim" style="--d:1">
+          <div class="card-head">
+            <span class="dot-pill coral"></span>
+            <h3>تحديات التلاميذ</h3>
+          </div>
+          <ul class="fancy-list bad-list">
+            <li><span>PDF</span> ملفات طويلة وصعبة المراجعة على الهاتف</li>
+            <li><span>⚡</span> انقطاع الإنترنت يمنع الوصول للمنصات</li>
+            <li><span>↺</span> تكرار نفس الأسئلة دون تنويع أو شرح</li>
+            <li><span>◎</span> غياب متابعة واضحة للدروس المكتملة والنقط</li>
+          </ul>
+          <div class="mini-bars">
+            <div class="mbar-row"><span>تشتت الملخصات</span><div class="mbar"><i style="--w:84%; --c:#F43F5E"></i></div></div>
+            <div class="mbar-row"><span>الاعتماد على النت</span><div class="mbar"><i style="--w:78%; --c:#F59E0B"></i></div></div>
+            <div class="mbar-row"><span>نقص التفاعل</span><div class="mbar"><i style="--w:90%; --c:#8B5CF6"></i></div></div>
+          </div>
+        </div>
+
+        <div class="glass-card icon-center-card anim" style="--d:2">
+          <img src="assets/icons/heritage.jpg" alt="Heritage Icon" class="big-glass-icon float-slow" />
+          <div class="big-stat grad-text" data-count="100" data-suffix="%">0%</div>
+          <p>تجربة مغربية أصيلة مصممة خصيصاً للامتحان الجهوي والوطني</p>
+        </div>
+
+        <div class="glass-card col-card accent-card anim" style="--d:3">
+          <div class="card-head">
+            <span class="dot-pill teal"></span>
+            <h3>الحل مع TarikhGo</h3>
+          </div>
+          <ul class="fancy-list good-list">
+            <li><span>✓</span> دروس منظمة ومختصرة مع خط زمني ومصطلحات</li>
+            <li><span>✓</span> محتوى مدمج كلياً في <code>assets/lessons.json</code></li>
+            <li><span>✓</span> أسئلة متجددة بـ Gemini AI ومحرك ذكي محلي</li>
+            <li><span>✓</span> حفظ التقدم وأفضل النقط بـ <code>SharedPreferences</code></li>
+          </ul>
+          <div class="mini-bars">
+            <div class="mbar-row"><span>سرعة المراجعة</span><div class="mbar"><i style="--w:95%; --c:#14B8A6"></i></div></div>
+            <div class="mbar-row"><span>العمل أوفلاين</span><div class="mbar"><i style="--w:100%; --c:#2563EB"></i></div></div>
+            <div class="mbar-row"><span>تنوع الأسئلة</span><div class="mbar"><i style="--w:92%; --c:#8B5CF6"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: CURRICULUM KPI DASHBOARD ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head anim" style="--d:0">
+        <span class="kicker kicker-cobalt">04 • لوحة مؤشرات المحتوى</span>
+        <h2>محتوى غني ومتوازن لـ <span class="grad-text">1BAC</span> و <span class="grad-text">2BAC</span></h2>
+      </div>
+      <div class="bento slide3-grid">
+        <!-- Dark glowing KPI card inspired directly by reference image -->
+        <div class="glass-card dark-kpi-card anim" style="--d:1">
+          <div class="dark-kpi-head">
+            <span>KPI • إحصائيات المنهج</span>
+            <span class="live-chip">● محدث</span>
+          </div>
+          <div class="dark-kpi-grid">
+            <div>
+              <strong data-count="8">0</strong>
+              <span>دروس شاملة</span>
+            </div>
+            <div>
+              <strong data-count="32">0</strong>
+              <span>مصطلح ومفهوم</span>
+            </div>
+            <div>
+              <strong data-count="24">0</strong>
+              <span>سؤال أساسي</span>
+            </div>
+            <div>
+              <strong data-count="150" data-suffix=" د">0</strong>
+              <span>دقيقة تعلم</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donut chart card -->
+        <div class="glass-card chart-card anim" style="--d:2">
+          <div class="card-head">
+            <h3>توزيع الدروس حسب المستوى</h3>
+            <span class="tag tag-cobalt">50 / 50</span>
+          </div>
+          <div class="donut-layout">
+            <svg viewBox="0 0 180 180" class="donut-svg">
+              <defs>
+                <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2563EB" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+                <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#14B8A6" />
+                  <stop offset="100%" stop-color="#A78BFA" />
+                </linearGradient>
+              </defs>
+              <circle cx="90" cy="90" r="64" class="donut-track" />
+              <circle cx="90" cy="90" r="64" class="donut-seg seg-1" stroke="url(#gBlue)" />
+              <circle cx="90" cy="90" r="64" class="donut-seg seg-2" stroke="url(#gTeal)" />
+              <text x="90" y="86" text-anchor="middle" class="donut-num">8</text>
+              <text x="90" y="108" text-anchor="middle" class="donut-sub">دروس</text>
+            </svg>
+            <div class="legend-col">
+              <div class="legend-item"><i class="sw sw-blue"></i><div><strong>1BAC الجهوي</strong><small>4 دروس • 12 سؤالاً</small></div></div>
+              <div class="legend-item"><i class="sw sw-teal"></i><div><strong>2BAC الوطني</strong><small>4 دروس • 12 سؤالاً</small></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colorful glowing vertical pill bars inspired by center card of reference -->
+        <div class="glass-card bar-hero-card anim" style="--d:3">
+          <div class="card-head">
+            <h3>مدة المراجعة لكل درس (بالدقائق)</h3>
+            <span class="tag tag-mint">متوسط 18.7 د</span>
+          </div>
+          <div class="pill-bars">
+            <div class="pbar-col"><div class="pbar" style="--h:68%; --g:linear-gradient(180deg,#2DD4BF,#2563EB)"><span>15</span></div><small>1B-1</small></div>
+            <div class="pbar-col"><div class="pbar" style="--h:82%; --g:linear-gradient(180deg,#60A5FA,#1D4ED8)"><span>18</span></div><small>1B-2</small></div>
+            <div class="pbar-col"><div class="pbar" style="--h:92%; --g:linear-gradient(180deg,#A78BFA,#4F46E5)"><span>20</span></div><small>1B-3</small></div>
+            <div class="pbar-col"><div class="pbar" style="--h:92%; --g:linear-gradient(180deg,#38BDF8,#0F172A)"><span>20</span></div><small>1B-4</small></div>
+            <div class="pbar-col"><div class="pbar" style="--h:82%; --g:linear-gradient(180deg,#5EEAD4,#0D9488)"><span>18</span></div><small>2B-1</small></div>
+            <div class="pbar-col"><div class="pbar" style="--h:82%; --g:linear-gradient(180deg,#818CF8,#2563EB)"><span>18</span></div><small>2B-2</small></div>
+            <div class="pbar-col"><div class="pbar" style="--h:92%; --g:linear-gradient(180deg,#2DD4BF,#0F172A)"><span>20</span></div><small>2B-3</small></div>
+            <div class="pbar-col"><div class="pbar" style="--h:92%; --g:linear-gradient(180deg,#F59E0B,#E11D48)"><span>20</span></div><small>2B-4</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: WELCOME SCREEN ==================== -->
+    <section class="slide" data-slide="5">
+      <div class="bento split-phone-grid">
+        <div class="info-stack">
+          <div class="anim" style="--d:0">
+            <span class="kicker kicker-lavender">05 • شاشة البداية</span>
+            <h2>انطلاقة بصرية قوية بهوية <span class="grad-text">TarikhGo</span></h2>
+          </div>
+          <div class="glass-card feature-tile anim" style="--d:1">
+            <span class="ft-badge c-cobalt">01</span>
+            <div>
+              <h3>شعار البوصلة والنجمة</h3>
+              <p>تصميم Vector حاد يجمع بين الزمن (التاريخ) والاتجاه (Go) بالذهبي والأحمر القاني فوق الأسود المطفي.</p>
+            </div>
+          </div>
+          <div class="glass-card feature-tile anim" style="--d:2">
+            <span class="ft-badge c-teal">02</span>
+            <div>
+              <h3>خطوط هندسية مرسومة بالكود</h3>
+              <p>خلفية مخصصة بـ <code>CustomPainter</code> بأقواس وخطوط موجية انسيابية تمنح عمقاً وأناقة.</p>
+            </div>
+          </div>
+          <div class="glass-card feature-tile anim" style="--d:3">
+            <span class="ft-badge c-coral">03</span>
+            <div>
+              <h3>خط Tajawal مدمج محلياً</h3>
+              <p>5 أوزان رسمية (400 ← 900) تعمل دون إنترنت لقراءة عربية سلسة وعصرية.</p>
+            </div>
+          </div>
+          <div class="glass-card mini-ring-row anim" style="--d:4">
+            <div class="ring-stat"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" class="mr-t"/><circle cx="30" cy="30" r="24" class="mr-v" style="--p:100; --c:#2563EB"/></svg><span>100%</span><small>RTL</small></div>
+            <div class="ring-stat"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" class="mr-t"/><circle cx="30" cy="30" r="24" class="mr-v" style="--p:95; --c:#14B8A6"/></svg><span>5</span><small>أوزان خط</small></div>
+            <div class="ring-stat"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" class="mr-t"/><circle cx="30" cy="30" r="24" class="mr-v" style="--p:88; --c:#8B5CF6"/></svg><span>380ms</span><small>انتقال سلس</small></div>
+          </div>
+        </div>
+
+        <div class="phone-stage anim" style="--d:2">
+          <div class="phone-aura aura-navy"></div>
+          <div class="phone-frame tilt-card">
+            <div class="phone-notch"></div>
+            <img src="assets/screens/welcome.png" alt="شاشة البداية TarikhGo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: HOME SCREEN INTERACTIVE ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="bento split-phone-grid reverse">
+        <div class="phone-stage anim" style="--d:1">
+          <div class="phone-aura aura-teal"></div>
+          <div class="phone-frame tilt-card">
+            <div class="phone-notch"></div>
+            <img src="assets/screens/home_1bac.png" id="homeMockupImg" alt="الشاشة الرئيسية TarikhGo" />
+          </div>
+        </div>
+
+        <div class="info-stack">
+          <div class="anim" style="--d:0">
+            <span class="kicker kicker-teal">06 • الشاشة الرئيسية</span>
+            <h2>بدّل بين <span class="grad-text">1BAC</span> و <span class="grad-text">2BAC</span> بنقرة واحدة</h2>
+          </div>
+
+          <div class="glass-card switcher-card anim" style="--d:2">
+            <p class="switch-hint">جرّب التبديل المباشر بين لقطات التطبيق الحقيقية:</p>
+            <div class="seg-control">
+              <button class="seg-btn active" data-home="assets/screens/home_1bac.png" data-label="الأولى بكالوريا • الجهوي">1BAC • الجهوي</button>
+              <button class="seg-btn" data-home="assets/screens/home_2bac.png" data-label="الثانية بكالوريا • الوطني">2BAC • الوطني</button>
+            </div>
+            <div class="switch-status" id="homeSwitchLabel">المعاينة الحالية: الأولى بكالوريا • الجهوي</div>
+          </div>
+
+          <div class="bento two-mini anim" style="--d:3">
+            <div class="glass-card mini-feat">
+              <img src="assets/icons/books.jpg" alt="Books" class="mini-glass-icon" />
+              <h4>بحث وتصفية فورية</h4>
+              <p>ابحث في العناوين، المصطلحات أو التواريخ مع فلاتر الدورة والإكمال.</p>
+            </div>
+            <div class="glass-card mini-feat">
+              <img src="assets/icons/progress.jpg" alt="Progress" class="mini-glass-icon" />
+              <h4>ملخص التقدم الحي</h4>
+              <p>نسبة الإنجاز، الاختبارات المنجزة، ومتوسط أفضل النتائج.</p>
+            </div>
+          </div>
+
+          <div class="glass-card tip-strip anim" style="--d:4">
+            <span class="dot-pill cobalt"></span>
+            <span>ضغطة على غلاف أي كتاب تفتح الدرس مباشرة بحركة <strong>Hero Animation</strong>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: 8 BOOK COVERS SHELF ==================== -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head head-with-filter anim" style="--d:0">
+        <div>
+          <span class="kicker kicker-lavender">07 • مكتبة الكتب المصوّرة</span>
+          <h2>8 أغلفة كتب فريدة بتصميم <span class="grad-text">Nano Banana</span></h2>
+        </div>
+        <div class="filter-pills">
+          <button class="fp-btn active" data-book-filter="ALL">الكل (8)</button>
+          <button class="fp-btn" data-book-filter="1BAC">1BAC (4)</button>
+          <button class="fp-btn" data-book-filter="2BAC">2BAC (4)</button>
+        </div>
+      </div>
+
+      <div class="books-grid anim" style="--d:1" id="booksGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <div class="glass-card book-preview-bar anim" style="--d:2" id="bookPreviewBar">
+        <span class="dot-pill teal"></span>
+        <span id="bookPreviewText">مرّر الفأرة أو اضغط على أي كتاب لعرض تفاصيل الدرس والوحدة.</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: LESSON DETAIL SCREEN ==================== -->
+    <section class="slide" data-slide="8">
+      <div class="bento split-phone-grid">
+        <div class="info-stack">
+          <div class="anim" style="--d:0">
+            <span class="kicker kicker-cobalt">08 • شاشة الدرس</span>
+            <h2>ملخص ذكي، محاور منظمة، ومصطلحات <span class="grad-text">واضحة</span></h2>
+          </div>
+
+          <div class="bento two-mini anim" style="--d:1">
+            <div class="glass-card mini-kpi-box g-blue">
+              <strong>4 أقسام</strong>
+              <span>ملخص • محاور • خط زمني • مصطلحات</span>
+            </div>
+            <div class="glass-card mini-kpi-box g-teal">
+              <strong>تقدم محفوظ</strong>
+              <span>تحديد كمكتمل + عرض أفضل نتيجة</span>
+            </div>
+          </div>
+
+          <div class="glass-card timeline-preview anim" style="--d:2">
+            <h3>أمثلة من الخط الزمني التفاعلي</h3>
+            <div class="tp-row"><span class="tp-date">1844</span><span>هزيمة معركة إيسلي وبداية الضغوط الاستعمارية</span></div>
+            <div class="tp-row"><span class="tp-date">1919</span><span>مؤتمر باريس وتوقيع معاهدة فرساي</span></div>
+            <div class="tp-row"><span class="tp-date">1944</span><span>تقديم وثيقة المطالبة بالاستقلال (11 يناير)</span></div>
+            <div class="tp-row"><span class="tp-date">1962</span><span>أزمة الصواريخ في كوبا والحرب الباردة</span></div>
+          </div>
+        </div>
+
+        <div class="phone-stage anim" style="--d:2">
+          <div class="phone-aura aura-lavender"></div>
+          <div class="phone-frame tilt-card">
+            <div class="phone-notch"></div>
+            <img src="assets/screens/lesson_detail.png" alt="شاشة تفاصيل الدرس" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: AI QUIZ ENGINE ==================== -->
+    <section class="slide" data-slide="9">
+      <div class="slide-head anim" style="--d:0">
+        <span class="kicker kicker-coral">09 • الاختبارات المتجددة بالذكاء الاصطناعي</span>
+        <h2>أسئلة تتغير باستمرار مع <span class="grad-text">Gemini AI</span> ووضع أوفلاين</h2>
+      </div>
+
+      <div class="bento slide8-grid">
+        <div class="dual-phones anim" style="--d:1">
+          <div class="phone-frame mini-phone tilt-card">
+            <div class="phone-notch"></div>
+            <img src="assets/screens/quiz.png" alt="شاشة الاختبار" />
+          </div>
+          <div class="phone-frame mini-phone offset-phone tilt-card">
+            <div class="phone-notch"></div>
+            <img src="assets/screens/quiz_result.png" alt="شاشة نتيجة الاختبار" />
+          </div>
+        </div>
+
+        <div class="ai-side">
+          <div class="glass-card ai-head-card anim" style="--d:2">
+            <img src="assets/icons/ai_quiz.jpg" alt="AI Quiz Icon" class="mini-glass-icon" />
+            <div>
+              <h3>محرك توليد مزدوج الذكاء</h3>
+              <p>يولّد أسئلة جديدة بالاعتماد على <strong>Gemini 2.0 Flash</strong> عند توفر المفتاح والإنترنت، أو يتراجع تلقائياً لـ<strong>المحرك الذكي المحلي</strong> دون إنترنت.</p>
+            </div>
+          </div>
+
+          <div class="glass-card live-quiz-card anim" style="--d:3">
+            <div class="lq-head">
+              <span class="tag tag-lavender">جرّب سؤالاً حياً</span>
+              <button class="text-mini-btn" id="nextDemoQBtn">سؤال آخر ↻</button>
+            </div>
+            <p class="lq-question" id="demoQText"></p>
+            <div class="lq-options" id="demoQOptions"></div>
+            <div class="lq-feedback" id="demoQFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: ARCHITECTURE & PERFORMANCE ==================== -->
+    <section class="slide" data-slide="10">
+      <div class="slide-head anim" style="--d:0">
+        <span class="kicker kicker-cobalt">10 • البنية التقنية</span>
+        <h2>هندسة <span class="grad-text">Offline-First</span> سريعة ونظيفة</h2>
+      </div>
+
+      <div class="bento slide9-grid">
+        <div class="glass-card arch-card anim" style="--d:1">
+          <div class="arch-layer l1">
+            <span>UI Layer • RTL</span>
+            <strong>Welcome • Home • Lesson • Quiz</strong>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-layer l2">
+            <span>Services & Logic</span>
+            <strong>LessonsRepository • ProgressService • QuizGenerator</strong>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-layer l3">
+            <span>Offline Data + Optional AI</span>
+            <strong>lessons.json • SharedPreferences • Gemini API</strong>
+          </div>
+          <div class="icon-pair-row">
+            <div class="ip-box"><img src="assets/icons/offline.jpg" alt="Offline" /><span>0% اعتماد إجباري على النت</span></div>
+            <div class="ip-box"><img src="assets/icons/progress.jpg" alt="Progress" /><span>حفظ تلقائي للنقط والإنجاز</span></div>
+          </div>
+        </div>
+
+        <!-- Smooth colorful area chart matching top-left card of reference image -->
+        <div class="glass-card area-card anim" style="--d:2">
+          <div class="card-head">
+            <h3>مؤشر الجاهزية والسرعة</h3>
+            <span class="tag tag-mint">+98% موثوقية</span>
+          </div>
+          <svg viewBox="0 0 420 210" class="area-svg">
+            <defs>
+              <linearGradient id="areaBlue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#2563EB" stop-opacity="0.0" />
+              </linearGradient>
+              <linearGradient id="areaTeal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#14B8A6" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <g class="grid-lines">
+              <line x1="16" y1="40" x2="404" y2="40" />
+              <line x1="16" y1="90" x2="404" y2="90" />
+              <line x1="16" y1="140" x2="404" y2="140" />
+              <line x1="16" y1="186" x2="404" y2="186" />
+            </g>
+            <path class="area-fill" d="M16,170 C80,150 120,120 180,105 C250,86 300,52 404,28 L404,186 L16,186 Z" fill="url(#areaTeal)" />
+            <path class="area-fill" d="M16,180 C90,165 140,145 200,130 C270,112 320,82 404,58 L404,186 L16,186 Z" fill="url(#areaBlue)" />
+            <path class="line-draw line-teal" d="M16,170 C80,150 120,120 180,105 C250,86 300,52 404,28" />
+            <path class="line-draw line-blue" d="M16,180 C90,165 140,145 200,130 C270,112 320,82 404,58" />
+          </svg>
+          <div class="area-legend">
+            <span><i class="sw sw-teal"></i> Offline Mode (TarikhGo)</span>
+            <span><i class="sw sw-blue"></i> الاختبارات المتجددة</span>
+          </div>
+          <div class="quality-pills">
+            <span class="tag tag-mint">flutter analyze: 0 issues</span>
+            <span class="tag tag-cobalt">flutter test: 9/9 passed</span>
+            <span class="tag tag-lavender">APK Debug Built</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: 360° DEVELOPER ECOSYSTEM WHEEL ==================== -->
+    <section class="slide" data-slide="11">
+      <div class="slide-head anim" style="--d:0">
+        <span class="kicker kicker-teal">11 • رحلة التطوير (360° Workflow Wheel)</span>
+        <h2>الدائرة التقنية اللي دزت منها باش نصاوب <span class="grad-text">TarikhGo</span></h2>
+      </div>
+
+      <div class="bento slide-wheel-grid">
+        <div class="glass-card wheel-visual-card tilt-card anim" style="--d:1" id="openWheelLightbox" role="button" tabindex="0" aria-label="تكبير صورة دائرة التطوير">
+          <img src="assets/workflow_wheel.jpg" alt="360 Developer Ecosystem & Workflow Wheel" class="wheel-img" />
+          <span class="wheel-zoom-badge glass-pill">🔍 اضغط للتكبير</span>
+        </div>
+
+        <div class="wheel-steps-col">
+          <div class="wheel-grid anim" style="--d:2">
+            <div class="glass-card w-step">
+              <span class="w-dot w-blue">1</span>
+              <div><strong>Antigravity IDE (Google AI)</strong><small>توليد وتعديل الكود وإصلاح الأخطاء بمساعدة الـ AI</small></div>
+            </div>
+            <div class="glass-card w-step">
+              <span class="w-dot w-purple">2</span>
+              <div><strong>GitHub Suite (VCS &amp; Cloud)</strong><small>Git وGitHub Desktop لحفظ النسخ ومزامنة المشروع</small></div>
+            </div>
+            <div class="glass-card w-step">
+              <span class="w-dot w-sky">3</span>
+              <div><strong>Front-End (Flutter &amp; Dart)</strong><small>واجهات RTL، خط Tajawal، أغلفة الكتب، والأنيميشن</small></div>
+            </div>
+            <div class="glass-card w-step">
+              <span class="w-dot w-indigo">4</span>
+              <div><strong>Back-End &amp; Data</strong><small>تخزين محلي JSON + SharedPreferences وبنية جاهزة لـ REST API</small></div>
+            </div>
+            <div class="glass-card w-step">
+              <span class="w-dot w-amber">5</span>
+              <div><strong>XAMPP (Local Server Stack)</strong><small>Apache / MySQL / phpMyAdmin كبيئة محلية للتطوير</small></div>
+            </div>
+            <div class="glass-card w-step">
+              <span class="w-dot w-teal">6</span>
+              <div><strong>Dev &amp; Testing Tools</strong><small>Android Studio • VS • Chrome DevTools • SCRCPY</small></div>
+            </div>
+          </div>
+
+          <div class="glass-card cli-strip anim" style="--d:3">
+            <span class="cli-title">&gt;_ أبرز الأوامر المستعملة:</span>
+            <div class="cli-pills">
+              <code>flutter create</code>
+              <code>flutter pub get</code>
+              <code>flutter doctor -v</code>
+              <code>flutter build apk</code>
+              <code>git push</code>
+              <code>antigravity-ide .</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: ROADMAP & OUTRO ==================== -->
+    <section class="slide" data-slide="12">
+      <div class="bento slide10-grid">
+        <div class="glass-card outro-hero anim" style="--d:0">
+          <img src="assets/logo/welcome_logo.png" alt="TarikhGo Compass Logo" class="outro-logo float-slow" />
+          <h2 class="outro-title"><span class="grad-text">TarikhGo</span> جاهز للانطلاق</h2>
+          <p>تطبيق عملي، سريع، وأنيق لمساعدة تلاميذ البكالوريا المغربية على التفوق في مادة التاريخ دون الحاجة للإنترنت.</p>
+          <div class="tag-row center">
+            <span class="tag tag-cobalt">Flutter 3.47</span>
+            <span class="tag tag-teal">Dart 3.13</span>
+            <span class="tag tag-lavender">Tajawal RTL</span>
+            <span class="tag tag-gold">Gemini AI</span>
+          </div>
+          <button class="cta-btn" id="restartBtn">
+            <span>↺ إعادة العرض من البداية</span>
+          </button>
+        </div>
+
+        <div class="glass-card roadmap-card anim" style="--d:1">
+          <h3>الخطوات القادمة (Roadmap)</h3>
+          <div class="rm-item done">
+            <span class="rm-num">✓</span>
+            <div><strong>النسخة الأساسية + الوضع الفاتح</strong><small>دروس 1BAC و2BAC، بحث، تتبع، خط تجوال</small></div>
+          </div>
+          <div class="rm-item done">
+            <span class="rm-num">✓</span>
+            <div><strong>أغلفة الكتب + شاشة البداية + AI Quiz</strong><small>Nano Banana 3 + Gemini AI + محرك محلي ذكي</small></div>
+          </div>
+          <div class="rm-item next">
+            <span class="rm-num">3</span>
+            <div><strong>توسيع المنهج + بطاقات Flashcards</strong><small>إضافة باقي الدروس ومراجعة سريعة للمصطلحات والتواريخ</small></div>
+          </div>
+          <div class="rm-item next">
+            <span class="rm-num">4</span>
+            <div><strong>وضع الامتحان التجريبي + Release APK</strong><small>محاكاة موقوتة للجهوي والوطني ونشر النسخة النهائية</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom floating glass navigation -->
+  <nav class="bottom-nav glass-pill" aria-label="التنقل بين الشرائح">
+    <button class="nav-arrow" id="prevBtn" aria-label="الشريحة السابقة">→</button>
+    <div class="dots" id="dotsContainer"></div>
+    <button class="nav-arrow" id="nextBtn" aria-label="الشريحة التالية">←</button>
+  </nav>
+
+  <!-- Fullscreen lightbox for the 360 workflow wheel -->
+  <div class="lightbox" id="wheelLightbox" aria-hidden="true" role="dialog" aria-label="عرض صورة دائرة التطوير بحجم كامل">
+    <button class="lightbox-close" id="closeWheelLightbox" aria-label="إغلاق">✕</button>
+    <img src="assets/workflow_wheel.jpg" alt="360 Developer Ecosystem & Workflow Wheel" class="lightbox-img" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

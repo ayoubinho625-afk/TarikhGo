@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../services/lessons_repository.dart';
 import '../services/progress_service.dart';
+import '../theme/app_theme.dart';
 import 'home_screen.dart';
 
 /// Dark obsidian welcome screen with sleek gold and crimson line art.
@@ -156,6 +157,7 @@ class WelcomeScreen extends StatelessWidget {
                                   child: RichText(
                                     text: const TextSpan(
                                       style: TextStyle(
+                                        fontFamily: AppTheme.fontFamily,
                                         fontSize: 44,
                                         fontWeight: FontWeight.w900,
                                         letterSpacing: -1.0,

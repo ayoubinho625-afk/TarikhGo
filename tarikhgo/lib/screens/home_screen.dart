@@ -829,6 +829,7 @@ class _FilterChipItem extends StatelessWidget {
         color: selected ? AppColors.gold : AppColors.border,
       ),
       labelStyle: TextStyle(
+        fontFamily: AppTheme.fontFamily,
         color: selected ? AppColors.goldDark : AppColors.textSecondary,
         fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
         fontSize: 13,

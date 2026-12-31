@@ -303,6 +303,7 @@ void main() {
 
       final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
       expect(materialApp.theme?.brightness, Brightness.light);
+      expect(materialApp.theme?.textTheme.bodyLarge?.fontFamily, AppTheme.fontFamily);
       expect(materialApp.theme?.scaffoldBackgroundColor, AppColors.background);
       expect(materialApp.theme?.colorScheme.primary, AppColors.gold);
       expect(materialApp.theme?.colorScheme.secondary, AppColors.crimson);
