@@ -1,0 +1,55 @@
+name: Build TarikhGo Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tarikhgo/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Analyze, Test & Build APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tarikhgo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.6'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run static analysis
+        run: flutter analyze --no-pub
+
+      - name: Run unit & widget tests
+        run: flutter test --no-pub
+
+      - name: Build release APK
+        run: flutter build apk --release --no-pub
+
+      - name: Upload TarikhGo APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TarikhGo-APK
+          path: tarikhgo/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+          if-no-files-found: error

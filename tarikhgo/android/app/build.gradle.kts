@@ -6,8 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.tarikhgo"
-    compileSdk = 37
-    ndkVersion = "30.0.16248370"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
